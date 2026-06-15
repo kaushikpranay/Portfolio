@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Visual direction (STRATEGY §5): instrument panel, dark default, one functional
+  accent expressed as a confidence palette. Colors are CSS variables so the
+  light/dark toggle is a single class on <html>. Default (no class) = dark.
+*/
+:root {
+  --bg: 9 9 11; /* near-black */
+  --surface: 17 17 20;
+  --surface-2: 24 24 28;
+  --border: 39 39 44;
+  --fg: 237 237 240; /* off-white */
+  --muted: 161 161 170;
+  --faint: 113 113 122;
+
+  /* Functional confidence palette */
+  --c-high: 52 211 153; /* green  */
+  --c-medium: 251 191 36; /* amber  */
+  --c-low: 248 113 113; /* red    */
+  --accent: 52 211 153; /* accent == high-confidence green */
+}
+
+html.light {
+  --bg: 250 250 250;
+  --surface: 255 255 255;
+  --surface-2: 244 244 245;
+  --border: 224 224 228;
+  --fg: 24 24 27;
+  --muted: 82 82 91;
+  --faint: 113 113 122;
+
+  --c-high: 5 150 105;
+  --c-medium: 180 120 10;
+  --c-low: 220 38 38;
+  --accent: 5 150 105;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grid texture for the instrument-panel feel — barely there. */
+.panel-grid {
+  background-image: linear-gradient(rgb(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Thin caret used by the streaming-text effect. */
+.caret::after {
+  content: "▍";
+  margin-left: 1px;
+  color: rgb(var(--accent));
+  animation: blink 1s step-end infinite;
+}

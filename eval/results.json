@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-06-15T03:16:59.412Z",
+  "corpus": "Groq API documentation",
+  "embeddingMethod": "local-hashed-tf-bigram-v1",
+  "thresholds": {
+    "high": 0.3,
+    "medium": 0.2
+  },
+  "retrieval": {
+    "initialTopK": 4,
+    "retryTopK": 6
+  },
+  "method": "Per item, the live retrieval + confidence pipeline runs. Answerable items pass when the expected source doc is retrieved in the best stage's top-K and confidence is not low. Out-of-scope items pass when confidence is low and the item escalates to human review.",
+  "llmJudge": {
+    "ran": false,
+    "note": "Set a key and EVAL_JUDGE=1 to grade answer quality with an LLM."
+  },
+  "totals": {
+    "items": 52,
+    "correct": 46,
+    "accuracy": 88.5
+  },
+  "inScope": {
+    "total": 42,
+    "correct": 36,
+    "accuracy": 85.7
+  },
+  "escalation": {
+    "total": 10,
+    "correct": 10,
+    "accuracy": 100
+  },
+  "categories": [
+    {
+      "name": "audio",
+      "total": 3,
+      "correct": 2,
+      "accuracy": 66.7
+    },
+    {
+      "name": "authentication",
+      "total": 5,
+      "correct": 5,
+      "accuracy": 100
+    },
+    {
+      "name": "chat-completions",
+      "total": 5,
+      "correct": 3,
+      "accuracy": 60
+    },
+    {
+      "name": "errors",
+      "total": 5,
+      "correct": 3,
+      "accuracy": 60
+    },
+    {
+      "name": "models",
+      "total": 4,
+      "correct": 4,
+      "accuracy": 100
+    },
+    {
+      "name": "openai-compatibility",
+      "total": 4,
+      "correct": 4,
+      "accuracy": 100
+    },
+    {
+      "name": "out-of-scope",
+      "total": 10,
+      "correct": 10,
+      "accuracy": 100
+    },
+    {
+      "name": "quickstart",
+      "total": 3,
+      "correct": 3,
+      "accuracy": 100
+    },
+    {
+      "name": "rate-limits",
+      "total": 5,
+      "correct": 4,
+      "accuracy": 80
+    },
+    {
+      "name": "streaming",
+      "total": 4,
+      "correct": 4,
+      "accuracy": 100
+    },
+    {
+      "name": "tool-use",
+      "total": 4,
+      "correct": 4,
+      "accuracy": 100
+    }
+  ],
+  "failures": [
+    {
+      "id": "chat-1",
+      "category": "chat-completions",
+      "question": "What roles can a message have?",
+      "reason": "Escalated instead of answering (topScore=0.1324)."
+    },
+    {
+      "id": "chat-2",
+      "category": "chat-completions",
+      "question": "How do I control randomness of the output?",
+      "reason": "Escalated instead of answering (topScore=0.1117)."
+    },
+    {
+      "id": "rate-3",
+      "category": "rate-limits",
+      "question": "What retry strategy should I use when throttled?",
+      "reason": "Escalated instead of answering (topScore=0.1997)."
+    },
+    {
+      "id": "err-3",
+      "category": "errors",
+      "question": "Which errors should I retry?",
+      "reason": "Escalated instead of answering (topScore=0.1219)."
+    },
+    {
+      "id": "err-4",
+      "category": "errors",
+      "question": "What does a 404 indicate?",
+      "reason": "Escalated instead of answering (topScore=0.073)."
+    },
+    {
+      "id": "audio-3",
+      "category": "audio",
+      "question": "How do I handle a very long recording for transcription?",
+      "reason": "Escalated instead of answering (topScore=0.1214)."
+    }
+  ]
+}

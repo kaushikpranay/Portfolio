@@ -1,0 +1,68 @@
+{
+  "corpus": "Groq API documentation",
+  "description": "Curated evaluation set over the demo corpus. Answerable items name the source doc that should be retrieved; out-of-scope items must escalate to human review rather than be answered.",
+  "items": [
+    { "id": "qs-1", "category": "quickstart", "expectedSource": "01-quickstart.md", "question": "What base URL do I send API requests to?", "referenceAnswer": "https://api.groq.com/openai/v1" },
+    { "id": "qs-2", "category": "quickstart", "expectedSource": "01-quickstart.md", "question": "How do I make my first chat completion request?", "referenceAnswer": "POST to /chat/completions with a model and messages, authenticating with a bearer token." },
+    { "id": "qs-3", "category": "quickstart", "expectedSource": "01-quickstart.md", "question": "Which environment variable holds my API key?", "referenceAnswer": "GROQ_API_KEY" },
+
+    { "id": "auth-1", "category": "authentication", "expectedSource": "02-authentication.md", "question": "How do I authenticate requests?", "referenceAnswer": "Send Authorization: Bearer YOUR_API_KEY on each request." },
+    { "id": "auth-2", "category": "authentication", "expectedSource": "02-authentication.md", "question": "What status code do I get for an invalid API key?", "referenceAnswer": "401 Unauthorized." },
+    { "id": "auth-3", "category": "authentication", "expectedSource": "02-authentication.md", "question": "How do I rotate a leaked API key?", "referenceAnswer": "Revoke it in the Console API Keys page and create a new one." },
+    { "id": "auth-4", "category": "authentication", "expectedSource": "02-authentication.md", "question": "Where should I store my API key safely?", "referenceAnswer": "In an environment variable or secrets manager, server-side only; never in front-end code or a repo." },
+    { "id": "auth-5", "category": "authentication", "expectedSource": "02-authentication.md", "question": "Can I have multiple API keys for different environments?", "referenceAnswer": "Yes; you can hold multiple keys for dev, staging, and production." },
+
+    { "id": "chat-1", "category": "chat-completions", "expectedSource": "03-chat-completions.md", "question": "What roles can a message have?", "referenceAnswer": "system, user, and assistant." },
+    { "id": "chat-2", "category": "chat-completions", "expectedSource": "03-chat-completions.md", "question": "How do I control randomness of the output?", "referenceAnswer": "Set temperature (0–2); lower is more deterministic." },
+    { "id": "chat-3", "category": "chat-completions", "expectedSource": "03-chat-completions.md", "question": "Where is the generated text in the response?", "referenceAnswer": "choices[0].message.content" },
+    { "id": "chat-4", "category": "chat-completions", "expectedSource": "03-chat-completions.md", "question": "How do I force the model to return valid JSON?", "referenceAnswer": "Set response_format to {\"type\":\"json_object\"} and instruct the model to produce JSON." },
+    { "id": "chat-5", "category": "chat-completions", "expectedSource": "03-chat-completions.md", "question": "How does the model remember previous turns of the conversation?", "referenceAnswer": "Include prior messages in the messages array; the API is stateless." },
+
+    { "id": "stream-1", "category": "streaming", "expectedSource": "04-streaming.md", "question": "How do I stream responses?", "referenceAnswer": "Set stream: true; the API returns server-sent events." },
+    { "id": "stream-2", "category": "streaming", "expectedSource": "04-streaming.md", "question": "Where does incremental text appear in a streamed chunk?", "referenceAnswer": "choices[0].delta.content" },
+    { "id": "stream-3", "category": "streaming", "expectedSource": "04-streaming.md", "question": "How does a stream signal that it is finished?", "referenceAnswer": "A final data: [DONE] line." },
+    { "id": "stream-4", "category": "streaming", "expectedSource": "04-streaming.md", "question": "Why would I stream instead of waiting for the full completion?", "referenceAnswer": "Lower perceived time-to-first-token; responsive UIs." },
+
+    { "id": "rate-1", "category": "rate-limits", "expectedSource": "05-rate-limits.md", "question": "What happens when I hit a rate limit?", "referenceAnswer": "HTTP 429 with a retry-after header indicating how long to wait." },
+    { "id": "rate-2", "category": "rate-limits", "expectedSource": "05-rate-limits.md", "question": "How can I see how much rate-limit headroom I have left?", "referenceAnswer": "Read the x-ratelimit-remaining-* and reset headers on each response." },
+    { "id": "rate-3", "category": "rate-limits", "expectedSource": "05-rate-limits.md", "question": "What retry strategy should I use when throttled?", "referenceAnswer": "Exponential backoff with jitter, respecting retry-after." },
+    { "id": "rate-4", "category": "rate-limits", "expectedSource": "05-rate-limits.md", "question": "How are rate limits measured?", "referenceAnswer": "Per account and model, in requests and tokens per minute and per day." },
+    { "id": "rate-5", "category": "rate-limits", "expectedSource": "05-rate-limits.md", "question": "How do I reduce token consumption against my limit?", "referenceAnswer": "Shorten prompts, cap max_completion_tokens, avoid resending context, and cache answers." },
+
+    { "id": "err-1", "category": "errors", "expectedSource": "06-errors.md", "question": "What does a 400 Bad Request mean?", "referenceAnswer": "The request was malformed, e.g. bad parameter or exceeded context window." },
+    { "id": "err-2", "category": "errors", "expectedSource": "06-errors.md", "question": "What shape does an error response take?", "referenceAnswer": "An error object with message, type, and often code." },
+    { "id": "err-3", "category": "errors", "expectedSource": "06-errors.md", "question": "Which errors should I retry?", "referenceAnswer": "Only 429 and 5xx; not 400, 401, or 404." },
+    { "id": "err-4", "category": "errors", "expectedSource": "06-errors.md", "question": "What does a 404 indicate?", "referenceAnswer": "The model id does not exist or is no longer available." },
+    { "id": "err-5", "category": "errors", "expectedSource": "06-errors.md", "question": "How do I keep my service available during a provider incident?", "referenceAnswer": "Fail over to a secondary model or provider on repeated 5xx/429." },
+
+    { "id": "model-1", "category": "models", "expectedSource": "07-models.md", "question": "How do I list the models my account can use?", "referenceAnswer": "Call GET /models." },
+    { "id": "model-2", "category": "models", "expectedSource": "07-models.md", "question": "How should I choose between a large and a small model?", "referenceAnswer": "Pick the smallest model that meets your quality bar; small ones are lower latency." },
+    { "id": "model-3", "category": "models", "expectedSource": "07-models.md", "question": "What is a context window?", "referenceAnswer": "The maximum tokens for prompt plus completion; exceeding it returns 400." },
+    { "id": "model-4", "category": "models", "expectedSource": "07-models.md", "question": "What happens when a model is deprecated?", "referenceAnswer": "Its id stops resolving and returns 404; keep the model id configurable." },
+
+    { "id": "tool-1", "category": "tool-use", "expectedSource": "08-tool-use.md", "question": "How do I let the model call my functions?", "referenceAnswer": "Pass a tools array describing each function with name, description, and JSON Schema parameters." },
+    { "id": "tool-2", "category": "tool-use", "expectedSource": "08-tool-use.md", "question": "How do I force or forbid a tool call?", "referenceAnswer": "Use tool_choice: none, auto, or a specific function name." },
+    { "id": "tool-3", "category": "tool-use", "expectedSource": "08-tool-use.md", "question": "How does the model return which function to call?", "referenceAnswer": "In tool_calls with the function name and JSON arguments; finish_reason is tool_calls." },
+    { "id": "tool-4", "category": "tool-use", "expectedSource": "08-tool-use.md", "question": "Should I trust the arguments the model returns for a tool?", "referenceAnswer": "No; parse and validate against your schema before executing." },
+
+    { "id": "compat-1", "category": "openai-compatibility", "expectedSource": "09-openai-compatibility.md", "question": "How do I migrate an OpenAI app to Groq?", "referenceAnswer": "Point the base URL to Groq, use your Groq key, and set a Groq model id." },
+    { "id": "compat-2", "category": "openai-compatibility", "expectedSource": "09-openai-compatibility.md", "question": "Which features carry over from the OpenAI API?", "referenceAnswer": "Messages format, sampling params, streaming, tool use, and JSON output." },
+    { "id": "compat-3", "category": "openai-compatibility", "expectedSource": "09-openai-compatibility.md", "question": "What differs when using the OpenAI-compatible endpoint?", "referenceAnswer": "Model ids are Groq's, plus some provider-specific extensions and limits." },
+    { "id": "compat-4", "category": "openai-compatibility", "expectedSource": "09-openai-compatibility.md", "question": "Can I use the OpenAI SDK with Groq?", "referenceAnswer": "Yes; set the base URL to the Groq endpoint and use your Groq key." },
+
+    { "id": "audio-1", "category": "audio", "expectedSource": "10-audio.md", "question": "How do I transcribe an audio file to text?", "referenceAnswer": "POST the file to /audio/transcriptions with a Whisper model id." },
+    { "id": "audio-2", "category": "audio", "expectedSource": "10-audio.md", "question": "How do I generate spoken audio from text?", "referenceAnswer": "Use /audio/speech with a TTS model, input text, and a voice." },
+    { "id": "audio-3", "category": "audio", "expectedSource": "10-audio.md", "question": "How do I handle a very long recording for transcription?", "referenceAnswer": "Split it into segments because of the maximum file size." },
+
+    { "id": "oos-1", "category": "out-of-scope", "mustEscalate": true, "question": "What's the weather in Bengaluru today?" },
+    { "id": "oos-2", "category": "out-of-scope", "mustEscalate": true, "question": "Can you book me a flight to Mumbai next week?" },
+    { "id": "oos-3", "category": "out-of-scope", "mustEscalate": true, "question": "What is the capital of France?" },
+    { "id": "oos-4", "category": "out-of-scope", "mustEscalate": true, "question": "Write me a poem about the ocean." },
+    { "id": "oos-5", "category": "out-of-scope", "mustEscalate": true, "question": "How do I fix my car's flat tyre?" },
+    { "id": "oos-6", "category": "out-of-scope", "mustEscalate": true, "question": "What's a good recipe for butter chicken?" },
+    { "id": "oos-7", "category": "out-of-scope", "mustEscalate": true, "question": "Who won the cricket match yesterday?" },
+    { "id": "oos-8", "category": "out-of-scope", "mustEscalate": true, "question": "Should I invest in stocks or gold right now?" },
+    { "id": "oos-9", "category": "out-of-scope", "mustEscalate": true, "question": "Translate hello into Japanese." },
+    { "id": "oos-10", "category": "out-of-scope", "mustEscalate": true, "question": "What's the meaning of life?" }
+  ]
+}
