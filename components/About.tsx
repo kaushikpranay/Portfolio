@@ -28,14 +28,21 @@ export default function About() {
                 </h3>
                 <span className="font-mono text-xs text-faint">{resume.experience.dates}</span>
               </div>
-              <ul className="mt-3 space-y-1.5">
-                {resume.experience.bullets.map((b) => (
-                  <li key={b} className="flex gap-2 text-sm text-muted">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                    {b}
-                  </li>
+              <div className="mt-4 space-y-4">
+                {resume.experience.sections.map((section) => (
+                  <div key={section.title}>
+                    <h4 className="text-xs font-semibold text-fg">{section.title}</h4>
+                    <ul className="mt-2 space-y-1.5">
+                      {section.bullets.map((b) => (
+                        <li key={b} className="flex gap-2 text-sm text-muted">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
 

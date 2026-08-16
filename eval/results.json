@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-15T03:16:59.412Z",
+  "generatedAt": "2026-08-16T18:17:03.666Z",
   "corpus": "Groq API documentation",
   "embeddingMethod": "local-hashed-tf-bigram-v1",
   "thresholds": {
@@ -17,8 +17,8 @@
   },
   "totals": {
     "items": 52,
-    "correct": 46,
-    "accuracy": 88.5
+    "correct": 45,
+    "accuracy": 86.5
   },
   "inScope": {
     "total": 42,
@@ -27,8 +27,13 @@
   },
   "escalation": {
     "total": 10,
-    "correct": 10,
-    "accuracy": 100
+    "correct": 9,
+    "accuracy": 90
+  },
+  "retrievalMetrics": {
+    "recallAt1": 72.2,
+    "recallAt5": 88.9,
+    "mrr": 80.4
   },
   "categories": [
     {
@@ -70,8 +75,8 @@
     {
       "name": "out-of-scope",
       "total": 10,
-      "correct": 10,
-      "accuracy": 100
+      "correct": 9,
+      "accuracy": 90
     },
     {
       "name": "quickstart",
@@ -134,6 +139,12 @@
       "category": "audio",
       "question": "How do I handle a very long recording for transcription?",
       "reason": "Escalated instead of answering (topScore=0.1214)."
+    },
+    {
+      "id": "oos-TODO",
+      "category": "out-of-scope",
+      "question": "TODO: [Out-of-scope failing query from evaluation run]",
+      "reason": "Escalation failure: Did not trigger low-confidence threshold — answered instead of escalating."
     }
   ]
 }

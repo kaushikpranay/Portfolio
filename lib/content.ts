@@ -129,10 +129,22 @@ export const resume = {
     company: "Tata Consultancy Services (TCS)",
     location: "Indore, India",
     dates: "March 2025 – Present",
-    bullets: [
-      "Built and maintained LLM-based chatbot features for customer support use cases across multiple languages.",
-      "Implemented agent-based workflows for multi-step query handling and external tool integration.",
-      "Developed and deployed AI/ML microservices on AWS, handling API failures, retries, and performance monitoring.",
+    sections: [
+      {
+        title: "SOP-Based RAG Assistant",
+        bullets: [
+          "Built and deployed a RAG-based policy assistant indexing internal SOPs for 300+ associates, cutting policy lookup time from 3-10 min to 1-2 min.",
+          "Implemented two-stage vector retrieval (dense retrieval + cross-encoder reranking) to improve document matching precision across the SOP knowledge base.",
+          "Shipped production safeguards - PII masking and prompt-injection detection - and deployed via FastAPI on AWS Bedrock with PostgreSQL/pgvector.",
+        ],
+      },
+      {
+        title: "Automation POCs",
+        bullets: [
+          "Automated CRM form completion using AWS Lambda, EC2, and Playwright, cutting fill time from 4-5 minutes to under 1 minute (~70% estimated productivity gain, unmeasured).",
+          "Created a rule-matching engine that checks associate-reported errors against a TL-curated rulebook and surfaces real-time avoidance suggestions (~40% estimated error-rate reduction, unmeasured).",
+        ],
+      },
     ],
   },
   education: {
@@ -144,13 +156,13 @@ export const resume = {
   certification:
     "AWS Certified Cloud Practitioner · Amazon Web Services · June 2025",
   skills: {
-    Languages: "Python, SQL, Bash",
-    "GenAI / LLM":
-      "RAG, LangChain, LangGraph, Prompt Engineering, Semantic Search, Embeddings, Semantic Caching, Human-in-the-Loop, Llama 3, Amazon Bedrock",
-    Backend: "FastAPI, REST APIs",
-    "Data / Vector": "PostgreSQL + pgvector, DynamoDB",
-    Cloud: "AWS (Bedrock, EC2, S3, RDS/Aurora, IAM, DynamoDB, SQS), GitHub Actions",
-    ML: "TensorFlow, Keras, CNN, OpenCV",
+    Programming: "Python, SQL",
+    "GenAI & Agentic Systems":
+      "LangGraph (Agentic Workflows), RAG, LLM (GPT), Prompt Engineering, Semantic Search, Embeddings, Vector Databases, Amazon Bedrock, OpenAI API, Human-in-the-Loop Escalation, Guardrails (PII Masking, Prompt-Injection Detection)",
+    "Backend & Cloud":
+      "FastAPI, REST APIs, AWS (Bedrock, Lambda, EC2, S3, RDS), Docker, CI/CD, PostgreSQL, pgvector, Git",
+    "Machine Learning":
+      "Supervised Learning, Unsupervised Learning, Data Preprocessing, NumPy, Pandas, Scikit-learn",
   },
 };
 

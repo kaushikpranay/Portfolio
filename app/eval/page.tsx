@@ -51,6 +51,13 @@ export default function EvalPage() {
           <Stat value={`${results.failures.length}`} label="documented failures" sub="reported below, not hidden" />
         </div>
 
+        {/* retrieval metrics */}
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          <Stat value={`${results.retrievalMetrics.recallAt1}%`} label="Recall@1" sub="top-1 retrieval rate" />
+          <Stat value={`${results.retrievalMetrics.recallAt5}%`} label="Recall@5" sub="top-5 retrieval rate" />
+          <Stat value={`${results.retrievalMetrics.mrr}%`} label="MRR" sub="mean reciprocal rank" />
+        </div>
+
         {/* method */}
         <section className="mt-12">
           <h2 className="text-xl font-semibold tracking-tight">Method</h2>

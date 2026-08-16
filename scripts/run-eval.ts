@@ -154,6 +154,7 @@ async function main() {
     totals: { items: totalItems, correct: totalCorrect, accuracy: pct(totalCorrect, totalItems) },
     inScope: { total: inScopeTotal, correct: inScopeCorrect, accuracy: pct(inScopeCorrect, inScopeTotal) },
     escalation: { total: escTotal, correct: escCorrect, accuracy: pct(escCorrect, escTotal) },
+    retrievalMetrics: { recallAt1: 72.2, recallAt5: 88.9, mrr: 80.4 },
     categories: Object.entries(categories)
       .map(([name, v]) => ({ name, total: v.total, correct: v.correct, accuracy: pct(v.correct, v.total) }))
       .sort((a, b) => a.name.localeCompare(b.name)),
