@@ -1,15 +1,14 @@
 /**
- * Single source of truth for site text.
- *
- * FACTS come from resume_optimized_v1.tex (the résumé). COPY comes from
- * STRATEGY.md §6. Nothing here is invented — if a value isn't in one of those
- * two documents, it isn't here. Keeping it centralized makes that auditable.
+ * Portfolio content.
+ * Candidate facts are aligned to the current resume.
+ * Enterprise AI competencies and candidate facts aligned to current resume.
  */
 
 export const profile = {
   name: "Kaushik Pranay",
+  role: "AI Engineer",
   email: "kaushik.prny@gmail.com",
-  phone: "+91-9905252808",
+  phone: "+91 9905252808",
   linkedin: "https://linkedin.com/in/kaushikprny",
   linkedinLabel: "linkedin.com/in/kaushikprny",
   github: "https://github.com/kaushikpranay",
@@ -19,23 +18,42 @@ export const profile = {
 };
 
 export const hero = {
-  headline: "I build LLM systems that know when they're wrong.",
-  sub: "Generative AI Engineer focused on reliable RAG — confidence-aware retrieval, human-in-the-loop recovery, and measured evals.",
-  primaryCta: { label: "Watch the demo", href: "#demo" },
-  secondaryCta: { label: "Read the eval", href: "#eval" },
+  eyebrow: "AI ENGINEER · TCS",
+  headline: "I build reliable AI systems for real-world problems.",
+  sub:
+    "Generative AI Engineer with 1.5 years of experience building production RAG and agentic AI systems with LangGraph, AWS Bedrock, FastAPI, and PostgreSQL/pgvector.",
+  primaryCta: { label: "Enterprise Fit →", href: "#enterprise-fit" },
+  secondaryCta: { label: "View my work", href: "#work" },
 };
 
-// STRATEGY §1 supporting positioning sentence.
-export const positioning =
-  "Generative AI Engineer specializing in reliable RAG — retrieval systems with confidence-aware routing, human-in-the-loop recovery, and measured evals. AWS Certified.";
+export const proof = [
+  { value: "1.5", label: "years GenAI experience", detail: "production AI systems" },
+  { value: "98%", label: "response accuracy", detail: "SOP-based RAG" },
+  { value: "98.4%", label: "retrieval quality", detail: "from 40.6%" },
+  { value: "AWS", label: "certified", detail: "Cloud Practitioner" },
+];
+
+export const enterpriseFit = {
+  eyebrow: "ENTERPRISE AI FOCUS",
+  title: "Engineering reliable, measurable AI for enterprise systems.",
+  body:
+    "My focus spans Generative AI, Agentic AI, Responsible AI, cloud-native architectures, and intelligent automation. I bring engineering rigor, empirical evaluation, guardrails, and production discipline to build AI systems that are reliable, secure, and impactful.",
+  matches: [
+    { domain: "Generative AI", me: "RAG systems + LLM applications" },
+    { domain: "Agentic AI", me: "LangGraph agentic workflows" },
+    { domain: "Responsible AI", me: "PII masking + prompt-injection detection + HITL" },
+    { domain: "Cloud-Native AI", me: "AWS Bedrock + FastAPI + AWS services" },
+    { domain: "Intelligent Automation", me: "AWS Lambda + EC2 + Playwright" },
+    { domain: "AI Engineering & Evaluation", me: "AUC + golden-set evaluation + retrieval metrics" },
+  ],
+};
 
 export const demoIntro = {
-  title: "A support RAG that shows its work.",
-  body: "Most demos hide their failures. This one shows retrieval, confidence, retries, and when it decides to escalate to a human. Try an example — or watch it run.",
+  title: "See how I think about reliable AI.",
+  body:
+    "The interactive demo is a technical showcase. It exposes retrieval, confidence, retries, and escalation instead of hiding failure cases.",
 };
 
-// Example-question chips (STRATEGY §3). 4 in-scope + 1 deliberately out-of-scope
-// that triggers the low-confidence → human-review path (the signature feature).
 export const exampleChips: { label: string; outOfScope?: boolean }[] = [
   { label: "How do I authenticate requests?" },
   { label: "How do I rotate a leaked API key?" },
@@ -46,55 +64,52 @@ export const exampleChips: { label: string; outOfScope?: boolean }[] = [
 ];
 
 export const howItWorks = {
-  title: "Reliability isn't a prompt. It's a loop.",
+  title: "How I engineer AI systems",
   steps: [
-    {
-      n: 1,
-      title: "Retrieve & score",
-      body: "Semantic search returns ranked context with similarity scores.",
-    },
-    {
-      n: 2,
-      title: "Answer with a confidence check",
-      body: "Low confidence doesn't get shipped.",
-    },
-    {
-      n: 3,
-      title: "Adaptive retry",
-      body: "Re-retrieve with tuned parameters before giving up.",
-    },
-    {
-      n: 4,
-      title: "Human-in-the-loop",
-      body: "Genuinely hard questions route to a human; verified answers are cached for everyone next time.",
-    },
+    { n: 1, title: "Understand", body: "Start with the real user or business problem." },
+    { n: 2, title: "Build", body: "Ground the system with retrieval, workflows, and APIs." },
+    { n: 3, title: "Evaluate", body: "Measure accuracy, retrieval quality, and failure cases." },
+    { n: 4, title: "Protect", body: "Use guardrails and human escalation when AI is uncertain." },
   ],
 };
 
 export const evalCopy = {
-  title: "The numbers, and how I got them.",
+  title: "I measure the system, not just the demo.",
   framing:
-    "Most portfolios claim accuracy. Here's the dataset, the method, the script, and the numbers — including where it fails.",
+    "My evaluation work uses curated golden sets, failure analysis, retrieval metrics, and escalation checks.",
 };
 
-// STRATEGY §6 — Selected work card copy.
 export const work = [
   {
-    slug: "reliable-rag",
-    title: "Reliable RAG Support System",
+    slug: "sop-rag",
+    title: "SOP-Based RAG Assistant",
+    note: "TCS · production work",
     blurb:
-      "Self-improving customer-support assistant: confidence-aware retrieval, 3-stage adaptive retry, semantic caching of human-verified answers.",
-    tags: ["Live demo", "Eval", "Writeup"],
-    href: "/work/reliable-rag",
+      "RAG assistant for internal SOP documents that reduced associate query resolution time by 3–10 minutes per query.",
+    result: "98% accuracy · 96% AUC · 40.6% → 98.4% retrieval quality",
+    tags: ["RAG", "Cross-Encoder", "pgvector", "AWS Bedrock"],
+    href: "/work/sop-rag",
     primary: true,
   },
   {
-    slug: "agentic-automation",
-    title: "Agentic Browser Automation",
-    note: "anonymized",
+    slug: "self-improving-rag",
+    title: "Self-Improving RAG Customer Support System",
+    note: "Personal project",
     blurb:
-      "Automated CRM form completion using AWS Lambda, EC2, and Playwright, cutting fill time from 4-5 minutes to under 1 minute (~70% estimated, unmeasured). Paired with a rule-matching engine that checks reported errors against a curated rulebook and surfaces real-time avoidance suggestions (~40% estimated error-rate reduction, unmeasured).",
-    tags: ["Writeup"],
+      "Confidence-aware support RAG with adaptive retrieval, human escalation, verified-answer reuse, guardrails, and monitoring.",
+    result: "85.7% in-scope accuracy · 90% correct escalation",
+    tags: ["LangGraph", "RAG", "HITL", "Guardrails"],
+    href: "/work/reliable-rag",
+    primary: false,
+  },
+  {
+    slug: "automation",
+    title: "Automation POCs",
+    note: "TCS",
+    blurb:
+      "CRM form automation with AWS Lambda, EC2, and Playwright, plus a rule-matching engine for real-time error avoidance suggestions.",
+    result: "4–5 min → under 1 min fill time",
+    tags: ["AWS Lambda", "EC2", "Playwright"],
     href: "/work/agentic-automation",
     primary: false,
   },
@@ -103,8 +118,9 @@ export const work = [
     title: "Indian Sign Language Recognition",
     note: "Academic team project",
     blurb:
-      "CNN gesture classifier, 26 classes, 92% accuracy, OpenCV preprocessing pipeline.",
-    tags: ["Academic team project"],
+      "TensorFlow CNN for the Indian Sign Language alphabet with an OpenCV preprocessing pipeline.",
+    result: "92% accuracy · 26 gesture classes",
+    tags: ["TensorFlow", "CNN", "OpenCV"],
     href: null,
     primary: false,
   },
@@ -112,37 +128,36 @@ export const work = [
 
 export const about = {
   title: "About",
-  // STRATEGY §6 About copy.
-  body: "I'm Kaushik — an AI engineer at TCS building LLM-based support features and agentic workflows on AWS. I care about the unglamorous part of GenAI: making systems that are accurate, recoverable, and measurable.",
+  body:
+    "I'm Kaushik, an AI Engineer at TCS focused on production RAG and agentic AI systems. I work across retrieval, LLM evaluation, prompt engineering, human-in-the-loop escalation, backend APIs, and AWS deployment.",
   credentials: [
+    "TCS · Associate System Engineer",
     "AWS Certified Cloud Practitioner",
-    "B.Tech CSE (8.62/10)",
+    "B.Tech CSE · 8.62/10",
   ],
 };
 
-// Résumé facts, for the About / writeup detail.
 export const resume = {
   summary:
-    "GenAI / AI Engineer focused on building and deploying RAG systems and LLM applications with Python, FastAPI, LangGraph, AWS (Bedrock), and pgvector. Hands-on with adaptive retrieval, semantic search, semantic caching, human-in-the-loop reliability workflows, and LLM failover. AWS Certified Cloud Practitioner.",
+    "Generative AI Engineer with 1.5 years of experience designing and shipping production Retrieval-Augmented Generation (RAG) and agentic AI systems using LangGraph, AWS Bedrock, FastAPI, and PostgreSQL/pgvector. AWS Certified Cloud Practitioner. Experienced in retrieval pipeline design, LLM evaluation, prompt engineering, human-in-the-loop escalation, and end-to-end production deployment.",
   experience: {
     title: "Associate System Engineer",
     company: "Tata Consultancy Services (TCS)",
     location: "Indore, India",
-    dates: "March 2025 – Present",
+    dates: "Mar 2025 – Present",
     sections: [
       {
         title: "SOP-Based RAG Assistant",
         bullets: [
-          "Developed a RAG assistant indexing internal SOP documents to replace manual search, reducing associate query resolution time by 3-10 minutes per query.",
+          "Developed a RAG assistant indexing internal SOP documents to replace manual document search, reducing associate query resolution time by 3–10 minutes per query.",
           "Achieved 98% response accuracy and 96% AUC across a golden-set evaluation suite covering cross-topic overlap, edge cases, and refusal detection.",
-          "Improved embedding retrieval quality from 40.6% to 98.4% by implementing two-stage vector retrieval with cross-encoder reranking and a self-correction retry loop over pgvector HNSW indexes.",
-          "Shipped production safeguards - PII masking and prompt-injection detection - and deployed via FastAPI on AWS Bedrock with PostgreSQL/pgvector.",
+          "Improved embedding retrieval quality from 40.6% to 98.4% using two-stage vector retrieval with Cross-Encoder reranking and a self-correction retry loop over pgvector HNSW indexes.",
         ],
       },
       {
         title: "Automation POCs",
         bullets: [
-          "Automated CRM form completion using AWS Lambda, EC2, and Playwright, cutting fill time from 4-5 minutes to under 1 minute (~70% estimated productivity gain, unmeasured).",
+          "Automated CRM form completion using AWS Lambda, EC2, and Playwright, cutting fill time from 4–5 minutes to under 1 minute (~70% estimated productivity gain, unmeasured).",
           "Created a rule-matching engine that checks associate-reported errors against a TL-curated rulebook and surfaces real-time avoidance suggestions (~40% estimated error-rate reduction, unmeasured).",
         ],
       },
@@ -151,24 +166,23 @@ export const resume = {
   education: {
     degree: "Bachelor of Technology in Computer Science and Engineering",
     school: "Oriental Institute of Science and Technology, Bhopal",
-    date: "July 2024",
+    date: "Oct 2020 – Jul 2024",
     cgpa: "CGPA: 8.62/10.0",
   },
-  certification:
-    "AWS Certified Cloud Practitioner · Amazon Web Services · June 2025",
+  certification: "AWS Certified Cloud Practitioner · June 2025",
   skills: {
     Programming: "Python, SQL",
-    "GenAI & Agentic Systems":
-      "LangGraph (Agentic Workflows), RAG, LLM (GPT), Prompt Engineering, Semantic Search, Embeddings, Vector Databases, Amazon Bedrock, OpenAI API, Human-in-the-Loop Escalation, Guardrails (PII Masking, Prompt-Injection Detection)",
+    "Generative AI & Agentic Systems":
+      "LangGraph, RAG, LLMs, Prompt Engineering, Semantic Search, Embeddings, Vector Databases, Amazon Bedrock, OpenAI API, Human-in-the-Loop Escalation, Guardrails",
     "Backend & Cloud":
       "FastAPI, REST APIs, AWS (Bedrock, Lambda, EC2, S3, RDS), Docker, CI/CD, PostgreSQL, pgvector, Git",
     "Machine Learning":
-      "Supervised Learning, Unsupervised Learning, Data Preprocessing, NumPy, Pandas, Scikit-learn",
+      "Supervised Learning, Unsupervised Learning, Model Evaluation, Data Preprocessing, Feature Engineering, TensorFlow, Scikit-learn, NumPy, Pandas, OpenCV",
   },
 };
 
 export const siteMeta = {
-  title: "Kaushik Pranay — Generative AI Engineer",
+  title: "Kaushik Pranay — AI Engineer",
   description:
-    "I build LLM systems that know when they're wrong. Reliable RAG with confidence-aware retrieval, human-in-the-loop recovery, and measured evals.",
+    "AI Engineer building reliable Generative AI, RAG, agentic AI, and cloud systems. Focused on engineering dependable enterprise AI solutions.",
 };

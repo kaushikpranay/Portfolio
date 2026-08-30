@@ -1,9 +1,11 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import EnterpriseFit from "@/components/EnterpriseFit";
+import Proof from "@/components/Proof";
+import WorkSection from "@/components/WorkCard";
 import DemoSection from "@/components/DemoSection";
 import HowItWorks from "@/components/HowItWorks";
 import EvalSummary from "@/components/EvalSummary";
-import WorkSection from "@/components/WorkCard";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -14,10 +16,12 @@ export default function HomePage() {
       <Nav />
       <main>
         <Hero />
+        <EnterpriseFit />
+        <Proof />
+        <WorkSection />
         <DemoSection />
         <HowItWorks />
         <EvalSummary />
-        <WorkSection />
         <About />
         <Contact />
       </main>
