@@ -9,7 +9,7 @@
 export const profile = {
   name: "Kaushik Pranay",
   email: "kaushik.prny@gmail.com",
-  phone: "+91-9996652367",
+  phone: "+91-9905252808",
   linkedin: "https://linkedin.com/in/kaushikprny",
   linkedinLabel: "linkedin.com/in/kaushikprny",
   github: "https://github.com/kaushikpranay",
@@ -93,7 +93,7 @@ export const work = [
     title: "Agentic Browser Automation",
     note: "anonymized",
     blurb:
-      "A resilient personal automation agent: an LLM evaluator + a browser-driving agent + human-in-the-loop, coordinated by a state machine with idempotent reconciliation and recovery.",
+      "Automated CRM form completion using AWS Lambda, EC2, and Playwright, cutting fill time from 4-5 minutes to under 1 minute (~70% estimated, unmeasured). Paired with a rule-matching engine that checks reported errors against a curated rulebook and surfaces real-time avoidance suggestions (~40% estimated error-rate reduction, unmeasured).",
     tags: ["Writeup"],
     href: "/work/agentic-automation",
     primary: false,
@@ -133,8 +133,9 @@ export const resume = {
       {
         title: "SOP-Based RAG Assistant",
         bullets: [
-          "Built and deployed a RAG-based policy assistant indexing internal SOPs for 300+ associates, cutting policy lookup time from 3-10 min to 1-2 min.",
-          "Implemented two-stage vector retrieval (dense retrieval + cross-encoder reranking) to improve document matching precision across the SOP knowledge base.",
+          "Developed a RAG assistant indexing internal SOP documents to replace manual search, reducing associate query resolution time by 3-10 minutes per query.",
+          "Achieved 98% response accuracy and 96% AUC across a golden-set evaluation suite covering cross-topic overlap, edge cases, and refusal detection.",
+          "Improved embedding retrieval quality from 40.6% to 98.4% by implementing two-stage vector retrieval with cross-encoder reranking and a self-correction retry loop over pgvector HNSW indexes.",
           "Shipped production safeguards - PII masking and prompt-injection detection - and deployed via FastAPI on AWS Bedrock with PostgreSQL/pgvector.",
         ],
       },
